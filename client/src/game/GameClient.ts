@@ -29,7 +29,12 @@ scene.add(new THREE.HemisphereLight(0xa9ffe0, 0x183225, 2.1));
 const sun = new THREE.DirectionalLight(0xffffff, 2);
 sun.position.set(80, 130, 50);
 scene.add(sun);
-const playerGeometry = new THREE.CapsuleGeometry(0.55, 1.2, 5, 10),
+const playerGeometry = new THREE.CapsuleGeometry(
+    GAME_CONFIG.playerRadius,
+    GAME_CONFIG.playerHeight - GAME_CONFIG.playerRadius * 2,
+    5,
+    10,
+  ),
   localMaterial = new THREE.MeshStandardMaterial({
     color: 0x75f0ba,
     roughness: 0.45,
@@ -39,8 +44,8 @@ const playerGeometry = new THREE.CapsuleGeometry(0.55, 1.2, 5, 10),
     roughness: 0.45,
   });
 const localMesh = new THREE.Mesh(playerGeometry, localMaterial);
-localMesh.position.set(2500, 1.15, 2500);
-const localServerTarget = new THREE.Vector3(2500, 1.15, 2500),
+localMesh.position.set(2500, GAME_CONFIG.playerCenterHeight, 2500);
+const localServerTarget = new THREE.Vector3(2500, GAME_CONFIG.playerCenterHeight, 2500),
   localServerVelocity = new THREE.Vector3();
 const frameClock = new THREE.Clock();
 scene.add(localMesh);
@@ -191,7 +196,7 @@ function handle(msg: ServerMessage) {
   if (msg.type === "join_accepted") {
     myId = msg.playerId;
     serverId = msg.serverId;
-    localMesh.position.set(msg.spawnPosition.x, 1.15, msg.spawnPosition.z);
+    localMesh.position.set(msg.spawnPosition.x, GAME_CONFIG.playerCenterHeight, msg.spawnPosition.z);
     localServerTarget.copy(localMesh.position);
     localServerVelocity.set(0, 0, 0);
     setStatus(`CONNECTÉ · ${serverId}`);
@@ -201,7 +206,7 @@ function handle(msg: ServerMessage) {
     latest = msg;
     localServerTarget.set(
       msg.playerState.position.x,
-      1.15,
+      GAME_CONFIG.playerCenterHeight,
       msg.playerState.position.z,
     );
     localServerVelocity.set(
@@ -312,7 +317,7 @@ function render() {
           : THREE.MathUtils.clamp((now - a.time) / (b.time - a.time), 0, 1);
       r.mesh.position.set(
         THREE.MathUtils.lerp(a.state.position.x, b.state.position.x, t),
-        1.15,
+        GAME_CONFIG.playerCenterHeight,
         THREE.MathUtils.lerp(a.state.position.z, b.state.position.z, t),
       );
       r.mesh.rotation.y = THREE.MathUtils.lerp(

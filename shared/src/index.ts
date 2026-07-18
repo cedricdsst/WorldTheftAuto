@@ -3,7 +3,9 @@ export const GAME_CONFIG = {
   renderChunkSize: 50, chunkLoadRadius: 3, cellSize: 100,
   aoiCellRadius: 1, maxEntityVisibilityDistance: 180,
   serverTickRate: 20, snapshotRate: 20, interpolationDelayMs: 100,
-  walkSpeed: 6, sprintSpeed: 10, playerMaxHealth: 100,
+  playerHeight: 1.7, playerRadius: 0.3, playerCenterHeight: 0.85,
+  playerAimHeight: 1.25, playerHitRadius: 0.55,
+  walkSpeed: 2.2, sprintSpeed: 6.2, playerMaxHealth: 100,
   attackDamage: 20, attackRange: 120, attackCooldownMs: 500,
   attackHalfAngleDegrees: 3, respawnDelayMs: 3000
 } as const;

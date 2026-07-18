@@ -33,6 +33,8 @@ $env:SERVER_URL="ws://localhost:3000"; npm run bots -- --count 100
 
 ## Architecture
 
+L'échelle du monde et les dimensions de référence sont définies dans `shared/WORLD_SCALE.md`. Une unité Three.js et une unité de simulation représentent un mètre.
+
 - `shared` contient le protocole JSON, la configuration, les types et les calculs spatiaux sans dépendance à Three.js.
 - `server` exécute une simulation fixe à 20 Hz, produit des snapshots à 10 Hz et utilise `WorldPartition` pour l'AOI 3×3. Le navigateur n'envoie que des intentions.
 - `client` rend 49 chunks proches, détruit les chunks distants et interpole les états distants avec 100 ms de retard.
