@@ -1,0 +1,1 @@
+{"name":"@mmo/server","private":true,"type":"module","scripts":{"dev":"tsx watch src/index.ts","cluster":"tsx watch src/cluster-node.ts","build":"tsc -p tsconfig.json","start":"node dist/index.js","bots":"tsx src/bots.ts"},"dependencies":{"@mmo/shared":"*","ws":"^8.18.3"},"devDependencies":{"@types/node":"^24.0.0","@types/ws":"^8.18.1","tsx":"^4.20.3"}}

@@ -1,0 +1,24 @@
+services:
+  gateway:
+    build: .
+    command: npm run dev:gateway
+    ports: ["3000:3000"]
+  server-a:
+    build: .
+    command: npm run cluster -w server
+    environment:
+      SERVER_ID: server-a
+      GATEWAY_URL: ws://gateway:3000/internal
+    depends_on: [gateway]
+  server-b:
+    build: .
+    command: npm run cluster -w server
+    environment:
+      SERVER_ID: server-b
+      GATEWAY_URL: ws://gateway:3000/internal
+    depends_on: [gateway]
+  client:
+    build: .
+    command: sh -c "VITE_SERVER_PORT=3000 npm run dev -w client -- --host 0.0.0.0"
+    ports: ["5173:5173"]
+    depends_on: [gateway, server-a, server-b]
